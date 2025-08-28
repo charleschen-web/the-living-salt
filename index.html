@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Living Salt｜福音刊登</title>
+  <meta name="description" content="The Living Salt：以福音為核心的線上刊登平台，分享見證、靈修與教會消息。" />
+  <meta property="og:title" content="The Living Salt｜福音刊登" />
+  <meta property="og:description" content="以福音為核心的線上刊登平台，分享見證、靈修與教會消息。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #0f172a;
+      --card: #0f1b33;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #f472b6;
+      --ring: #22d3ee55;
+      --shadow: 0 10px 30px rgba(2, 8, 23, .6);
+      --radius: 16px;
+      --radius-lg: 22px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, #1f2a55 0%, transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, #33538a 0%, transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(11,18,32,.85), rgba(11,18,32,.6));
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+    .brand { display:flex; align-items:center; gap: 12px; font-weight: 800; letter-spacing: .4px; }
+    .brand .logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      display:grid; place-items:center;
+      background: conic-gradient(from 180deg at 50% 50%, #22d3ee, #38bdf8, #a78bfa, #f472b6, #22d3ee);
+      box-shadow: 0 8px 25px rgba(34,211,238,.25);
+      position: relative; overflow:hidden;
+    }
+    .brand .logo::after{
+      content:""; position:absolute; inset:3px; border-radius:10px; background: var(--bg-soft);
+    }
+    .brand .logo svg{ position:relative; z-index:1; }
+    .nav a { padding: 10px 12px; border-radius: 12px; color: var(--muted); font-weight: 500; }
+    .nav a:hover { color: var(--text); background: rgba(148,163,184,.08); }
+
+    /* Hero */
+    .hero { padding: 80px 0 40px; text-align: center; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); margin: 6px 0 12px; letter-spacing: .4px; }
+    .hero .kicker { color: var(--primary); font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; font-size: 13px; }
+    .hero p { color: var(--muted); font-size: clamp(14px, 2vw, 18px); margin: 0 auto 22px; max-width: 720px; }
+    .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 12px 18px; border-radius: 14px; font-weight: 700; border: 1px solid rgba(148,163,184,.18); background: #0f1b33; }
+    .btn.primary { background: linear-gradient(180deg, #22d3ee, #38bdf8); color: #0b1220; border: none; box-shadow: 0 10px 24px rgba(56,189,248,.35); }
+    .btn.primary:hover{ filter: brightness(1.05); }
+    .btn:hover{ transform: translateY(-1px); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(12, 1fr); }
+    .card { background: linear-gradient(180deg, rgba(31,41,70,.72), rgba(9,14,26,.72)); border: 1px solid rgba(148,163,184,.12); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+
+    .section-head { display:flex; align-items:end; justify-content:space-between; margin-bottom: 16px; }
+    .section-head h2 { font-size: clamp(22px, 3vw, 30px); margin: 0; }
+    .section-head p { margin: 6px 0 0; color: var(--muted); }
+
+    /* Articles */
+    .articles { grid-column: 1 / -1; display:grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .article { padding: 18px; display:flex; flex-direction:column; gap: 10px; }
+    .badge { font-size: 12px; color:#0b1220; background: #a78bfa; border-radius: 999px; padding: 6px 10px; font-weight: 800; letter-spacing:.4px; align-self:flex-start; }
+    .article h3{ margin: 6px 0 2px; font-size: 18px; }
+    .meta{ color: var(--muted); font-size: 13px; }
+
+    /* About */
+    .about .content { padding: 22px; display:grid; gap: 10px; }
+    .about ul{ margin:8px 0 0 18px; color: var(--muted); }
+
+    /* Submit */
+    .submit { display:grid; grid-template-columns: 1.3fr .9fr; gap: 18px; }
+    .panel { padding: 18px; }
+    form { display:grid; gap: 12px; }
+    .field { display:grid; gap:6px; }
+    label { font-weight: 700; font-size: 14px; }
+    input, textarea, select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,.18); background: #0a1326; color: var(--text); outline: none; }
+    textarea{ min-height: 140px; resize: vertical; }
+    input:focus, textarea:focus, select:focus{ box-shadow: 0 0 0 6px var(--ring); border-color: transparent; }
+
+    .tips { color: var(--muted); font-size: 14px; }
+    .copy { display:flex; gap:10px; }
+
+    /* Footer */
+    footer { border-top: 1px solid rgba(148,163,184,.12); margin-top: 48px; }
+    .foot { display:flex; justify-content:space-between; align-items:center; padding: 22px 0; color: var(--muted); font-size: 14px; }
+
+    /* Search/Filters */
+    .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .chip { padding:8px 12px; border-radius: 999px; border:1px solid rgba(148,163,184,.22); color: var(--muted); cursor:pointer; }
+    .chip.active { background:#22d3ee1a; border-color:#22d3ee66; color:#e5feff; }
+    .search { flex:1; min-width: 240px; }
+
+    @media (max-width: 900px){
+      .submit{ grid-template-columns: 1fr; }
+      .foot{ flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="The Living Salt home">
+        <span class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3l2.7 5.47L21 9.27l-4.5 4.39L17.4 21 12 17.77 6.6 21l.9-7.34L3 9.27l6.3-.8L12 3z" stroke="#22d3ee"/>
+          </svg>
+        </span>
+        <span>The Living Salt</span>
+      </a>
+      <nav class="toolbar" aria-label="Primary">
+        <a href="#about">關於</a>
+        <a href="#articles">文章</a>
+        <a href="#submit">投稿</a>
+        <a href="#subscribe">訂閱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="kicker">Gospel • Hope • Witness</div>
+      <h1>作世上的鹽與光．The Living Salt</h1>
+      <p>一個以福音為核心的線上刊登平台。分享見證、靈修、神學反思、教會消息與事奉資源；以真理調味，向世界散發基督的馨香。</p>
+      <div class="actions">
+        <a class="btn primary" href="#submit">立即投稿</a>
+        <a class="btn" href="#articles">閱讀近期文章</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container">
+      <div class="section-head">
+        <div>
+          <h2>關於本站</h2>
+          <p>我們盼望成為華人教會彼此造就與福音連結的橋樑。</p>
+        </div>
+      </div>
+      <div class="card about">
+        <div class="content">
+          <p><strong>核心價值：</strong> 真理、恩典、見證、合一、使命。</p>
+          <ul>
+            <li>接納多元見證，彼此尊重、彼此建造。</li>
+            <li>強調聖經真理與生活應用，兼顧靈修與神學深度。</li>
+            <li>支持教會、機構、團契之間的同工協作與服事資源分享。</li>
+          </ul>
+          <p class="tips">經文靈感：<em>「你們是世上的鹽；鹽若失了味……」</em>（太 5:13）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar + Articles -->
+    <section id="articles" class="container">
+      <div class="section-head">
+        <div>
+          <h2>近期文章</h2>
+          <p>精選見證、靈修/講章摘要、事工分享與活動訊息。</p>
+        </div>
+        <div class="toolbar" role="region" aria-label="文章搜尋與篩選">
+          <input id="q" class="search" type="search" placeholder="搜尋關鍵字…（如：見證、禱告、雅各書）」 aria-label="搜尋文章">
+          <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="witness">見證</button>
+          <button class="chip" data-filter="devotion">靈修</button>
+          <button class="chip" data-filter="theology">神學</button>
+          <button class="chip" data-filter="news">消息</button>
+        </div>
+      </div>
+
+      <div class="articles" id="articleList">
+        <!-- Article Card -->
+        <article class="card article" data-tags="witness">
+          <span class="badge">見證</span>
+          <h3>在軟弱中經歷主恩：一位職場爸爸的轉向</h3>
+          <p class="meta">2025-08-20 ｜ 作者：張以諾</p>
+          <p>當壓力與焦慮襲來，他在一句經文中得著翻轉：「我的恩典夠你用」。這是他如何重整家庭與工作次序的故事。</p>
+          <a class="btn" href="#">閱讀</a>
+        </article>
+
+        <article class="card article" data-tags="devotion">
+          <span class="badge" style="background:#22d3ee">靈修</span>
+          <h3>晨禱指引：雅各書默想（1）試煉中的喜樂</h3>
+          <p class="meta">2025-08-18 ｜ 作者：林恩</p>
+          <p>從雅各書 1:2–4 思想信心的鍛鍊，提供 10 分鐘可操作的祈禱路徑與小組分享問題。</p>
+          <a class="btn" href="#">閱讀</a>
+        </article>
+
+        <article class="card article" data-tags="theology">
+          <span class="badge" style="background:#a3e635">神學</span>
+          <h3>福音與文化：在真理與愛中分辨</h3>
+          <p class="meta">2025-08-12 ｜ 作者：Grace L.</p>
+          <p>快速變遷的文化中，基督徒如何持守福音核心，同時以溫柔謙卑的態度與世界對話？</p>
+          <a class="btn" href="#">閱讀</a>
+        </article>
+
+        <article class="card article" data-tags="news">
+          <span class="badge" style="background:#f472b6">消息</span>
+          <h3>宣教禱告會 × 城市關懷 行動招募</h3>
+          <p class="meta">2025-08-10 ｜ 主辦：台北城市教會聯禱網</p>
+          <p>一起為城市貧弱者禱告與行動。本次招募需要關懷探訪、後勤支援、媒體志工。</p>
+          <a class="btn" href="#">閱讀</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Submit -->
+    <section id="submit" class="container">
+      <div class="section-head">
+        <div>
+          <h2>投稿與刊登</h2>
+          <p>歡迎見證、靈修、講章摘要、查經材料、服事心得、教會消息。</p>
+        </div>
+      </div>
+
+      <div class="submit">
+        <!-- Form Panel -->
+        <div class="card panel">
+          <form id="submitForm" onsubmit="handleSubmit(event)">
+            <div class="field">
+              <label for="name">您的名稱 / 教會機構</label>
+              <input id="name" name="name" placeholder="例：李弟兄 / 活水教會" required />
+            </div>
+            <div class="field">
+              <label for="email">聯絡 Email</label>
+              <input id="email" name="email" type="email" placeholder="example@mail.com" required />
+            </div>
+            <div class="field">
+              <label for="type">稿件類別</label>
+              <select id="type" name="type">
+                <option value="witness">見證</option>
+                <option value="devotion">靈修</option>
+                <option value="theology">神學反思</option>
+                <option value="news">教會／機構消息</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="title">標題</label>
+              <input id="title" name="title" placeholder="請輸入稿件標題" required />
+            </div>
+            <div class="field">
+              <label for="content">內文（可貼上摘要或全文）</label>
+              <textarea id="content" name="content" placeholder="可貼上 Markdown 文字。若僅摘要，請附上全文連結或附檔方式。"></textarea>
+            </div>
+            <div class="field">
+              <label for="links">相關連結（選填）</label>
+              <input id="links" name="links" placeholder="Google Drive / 影片 / 團契資訊" />
+            </div>
+            <div class="field">
+              <label for="consent">授權</label>
+              <select id="consent" name="consent">
+                <option value="exclusive">專屬刊登（不得轉載）</option>
+                <option value="nonexclusive">非專屬（可註明來源轉載）</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button class="btn primary" type="submit">生成投稿信件</button>
+              <button class="btn" type="button" onclick="copyTemplate()">複製投稿模板</button>
+            </div>
+            <p class="tips">⚠️ 本頁為靜態示範：點擊「生成投稿信件」將根據表單內容生成一封 mailto 郵件，您可在郵件軟體中檢查後送出。</p>
+          </form>
+        </div>
+
+        <!-- Guide Panel -->
+        <aside class="card panel">
+          <h3 style="margin-top:0">稿約（Submission Guidelines）</h3>
+          <ul>
+            <li>字數建議：<strong>見證/靈修 800–1200 字；神學反思 1200–2000 字</strong>。</li>
+            <li>請附上：作者姓名/筆名、所屬教會或機構（選填）、簡短作者介紹。</li>
+            <li>經文引用請註明版本；圖片請確保版權。</li>
+            <li>活動/消息請提供時間、地點、報名方式與聯絡人。</li>
+            <li>我們保留編修與排程刊登之權利；會以 Email 回覆。</li>
+          </ul>
+          <div class="copy">
+            <button class="btn" type="button" onclick="downloadBrandPack()">下載品牌包（Logo/範例圖）</button>
+            <button class="btn" type="button" onclick="copyBibleVerse()">複製主題經文</button>
+          </div>
+          <p class="tips" style="margin-top:10px">主題經文：<em>「你們的言語要常常帶著和氣，好像用鹽調和，就可知道該怎樣回答各人。」</em>（西 4:6）</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section id="subscribe" class="container">
+      <div class="section-head">
+        <div>
+          <h2>訂閱最新內容</h2>
+          <p>每週一次，收件匣裡的福音調味。</p>
+        </div>
+      </div>
+      <div class="card panel">
+        <form onsubmit="subscribe(event)">
+          <div class="field">
+            <label for="subEmail">Email</label>
+            <input id="subEmail" type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">訂閱</button>
+            <button class="btn" type="button" onclick="copyRss()">複製 RSS 連結</button>
+          </div>
+          <p class="tips">＊此為示範：可串接 Mailchimp、Formspree、Netlify Forms 或 GitHub Actions 實作實際訂閱。</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> The Living Salt. All rights reserved.</div>
+      <div>聯絡：<a href="mailto:editor@thelivingsalt.org">editor@thelivingsalt.org</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Search & Filter
+    const q = document.getElementById('q');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const list = document.getElementById('articleList');
+    const cards = Array.from(list.children);
+    let active = 'all';
+
+    function applyFilter(){
+      const keyword = q.value.toLowerCase().trim();
+      cards.forEach(c => {
+        const tags = c.dataset.tags.split(',');
+        const text = c.innerText.toLowerCase();
+        const tagOk = active === 'all' || tags.includes(active);
+        const textOk = !keyword || text.includes(keyword);
+        c.style.display = tagOk && textOk ? '' : 'none';
+      });
+    }
+
+    q.addEventListener('input', applyFilter);
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('active'));
+      chips.forEach(x => x.setAttribute('aria-pressed', 'false'));
+      ch.classList.add('active');
+      ch.setAttribute('aria-pressed', 'true');
+      active = ch.dataset.filter;
+      applyFilter();
+    }));
+
+    // Submit mailto
+    function handleSubmit(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const subject = encodeURIComponent(`[The Living Salt 投稿] ${data.type}｜${data.title}`);
+      const body = encodeURIComponent(
+`作者／機構：${data.name}
+Email：${data.email}
+類別：${labelOf(data.type)}
+授權：${data.consent === 'exclusive' ? '專屬刊登' : '非專屬（可註明來源轉載）'}
+
+標題：${data.title}
+
+內文／摘要：
+${data.content || '(尚未填寫，請於此貼上內文或附上檔案連結)'}
+
+相關連結：${data.links || '-'}
+`);
+      const to = 'editor@thelivingsalt.org';
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+
+    function labelOf(v){
+      return ({witness:'見證', devotion:'靈修', theology:'神學反思', news:'消息'})[v] || v;
+    }
+
+    // Copy helpers
+    function copyTemplate(){
+      const txt = `【The Living Salt 投稿模板】\n\n作者／機構：\nEmail：\n類別（見證/靈修/神學/消息）：\n授權（專屬刊登/非專屬）：\n\n標題：\n\n內文／摘要：（可貼 Markdown；若僅摘要請附全文連結）\n\n相關連結：\n`;
+      navigator.clipboard.writeText(txt).then(()=> alert('已複製投稿模板'));
+    }
+
+    function copyBibleVerse(){
+      const verse = '你們的言語要常常帶著和氣，好像用鹽調和，就可知道該怎樣回答各人。（西 4:6）';
+      navigator.clipboard.writeText(verse).then(()=> alert('已複製主題經文'));
+    }
+
+    function copyRss(){
+      const rss = 'https://thelivingsalt.org/feed.xml';
+      navigator.clipboard.writeText(rss).then(()=> alert('已複製 RSS 連結（示範）'));
+    }
+
+    function downloadBrandPack(){
+      // 產生一個簡單的品牌包（示範）：logo.svg 與使用說明 txt
+      const logo = `<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256' fill='none'>\n  <rect x='16' y='16' width='224' height='224' rx='48' fill='#0f172a' stroke='#38bdf8' stroke-width='8'/>\n  <path d='M128 40l28.8 58.3 64.4 9.5-46.6 45.5 11 64.2L128 187.6 70.4 217.5l11-64.2L34.8 107.8l64.4-9.5L128 40z' stroke='#22d3ee' stroke-width='10' fill='none'/>\n  <text x='50%' y='86%' text-anchor='middle' font-family='Inter, Arial' font-weight='800' font-size='28' fill='#38bdf8'>LIVING SALT</text>\n</svg>`;
+      const readme = `The Living Salt Brand Pack\n\n包含：logo.svg（主標誌）\n使用：深色背景，保持邊距 16px，勿旋轉或改色。`;
+
+      const zipParts = [
+        {name:'logo.svg', content: logo},
+        {name:'README.txt', content: readme}
+      ];
+
+      // 以 data: URL 逐檔下載（無壓縮，示範用）
+      zipParts.forEach(f => {
+        const blob = new Blob([f.content], {type: 'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = f.name; a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Subscribe demo
+    function subscribe(e){
+      e.preventDefault();
+      const email = document.getElementById('subEmail').value;
+      alert(`感謝訂閱！（示範）\\n${email}`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
